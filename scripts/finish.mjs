@@ -6,9 +6,9 @@ if (base) {
   for (const f of readdirSync('dist', { recursive: true })) {
     if (!/\.(html|css)$/.test(f)) continue;
     const path = `dist/${f}`, old = readFileSync(path, 'utf8');
-    const text = f.endsWith('.css')
-      ? old.replace(/url\((["']?)\/(?!\/)/g, `url($1${base}/`)
-      : old.replace(/<[a-z][^>]*>/gi, (tag) => tag.replace(/(\s(?:href|src|action|poster|value)=")\/(?!\/)/g, `$1${base}/`));
+    const text = old
+      .replace(/url\((["']?)\/(?!\/)/g, `url($1${base}/`)
+      .replace(/<[a-z][^>]*>/gi, (tag) => tag.replace(/(\s(?:href|src|action|poster|value)=")\/(?!\/)/g, `$1${base}/`));
     if (text !== old) writeFileSync(path, text);
   }
   console.log(`Addresses now start with ${base}/`);
