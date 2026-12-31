@@ -10,10 +10,6 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
-env:
-  # Test copy only: the site is served from a sub-folder and hidden from search engines.
-  # Delete this env block when malariamuseum.com points here.
-  BASE_PATH: /malariamuseum
 jobs:
   build:
     runs-on: ubuntu-latest

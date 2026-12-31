@@ -23,7 +23,7 @@ Its address is `/blog/2027/01/15/a-new-exhibit/`.
 ## Rules
 
 - Never change the date or slug of a published post: that changes its address.
-- Write addresses from the site root (`/about/`); the build adjusts them for the test copy.
+- Write addresses from the site root (`/about/`).
 - Before pushing: `npm run build && npm run check`.
-- `BASE_PATH` in `.github/workflows/deploy.yml` is for the test copy only. Remove it when the real domain points here.
+- The site is served at https://malariamuseum.com (GitHub Pages; the domain is set in the repository's Pages settings). To publish a copy in a sub-folder, set `BASE_PATH=/folder` when building.
 - This repository is public. Keep passwords and private information out of it.
