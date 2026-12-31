@@ -67,6 +67,7 @@ body a.btn.btn-primary:hover, body button.btn.btn-primary:hover, body input[type
 .entry-content iframe{max-width:100%}
 .entry-content img,.wp-caption{max-width:100%}
 .entry-content img{height:auto}
+.entry-content img[width="16"]{width:16px;height:16px}
 .media-gone{padding:14px 18px;background:#f3f3f3;border-left:3px solid #d1010e}
 .share{margin:24px 0 8px;font-size:13px}
 .share span{font-weight:700;margin-right:8px}
