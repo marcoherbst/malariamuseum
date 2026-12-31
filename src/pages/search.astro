@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" bodyClass="search">
+  <header class="page-header"><h1 class="page-title">Search Results for: <span id="q"></span></h1></header>
+  <div class="entry-content"><p id="status" role="status">Searching...</p><ul class="results" id="results"></ul></div>
+  <script is:inline type="module">
+    const base = document.querySelector('link[rel=icon]').getAttribute('href').replace('/favicon.svg', '');
+    const q = new URLSearchParams(location.search).get('s')?.trim() ?? '';
+    const status = document.getElementById('status'), list = document.getElementById('results');
+    document.getElementById('q').textContent = q;
+    document.getElementById('s').value = q;
+    try {
+      const pagefind = await import(`${base}/pagefind/pagefind.js`);
+      const found = q ? await Promise.all((await pagefind.search(q)).results.slice(0, 50).map((r) => r.data())) : [];
+      status.textContent = found.length ? `${found.length} found` : 'Nothing matched. Try different words.';
+      for (const r of found) {
+        const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('div');
+        a.href = r.url; a.textContent = r.meta.title; p.innerHTML = r.excerpt;
+        li.append(a, p); list.append(li);
+      }
+    } catch { status.textContent = 'Search could not load. Please try again.'; }
+  </script>
+</Base>

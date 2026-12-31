@@ -1,0 +1,9 @@
+---
+import Listing from '../../components/Listing.astro';
+import { countries, paginate } from '../../lib/content.js';
+export const getStaticPaths = () => countries.map((archive) => ({
+  params: { slug: archive.url.split('/')[2] },
+  props: { archive, page: { ...paginate(archive.url, archive.posts)[0], posts: archive.posts, older: null } },
+}));
+---
+<Listing page={Astro.props.page} archive={Astro.props.archive} />

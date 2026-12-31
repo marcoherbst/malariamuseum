@@ -1,0 +1,107 @@
+---
+import '@fontsource/open-sans/latin-300.css';
+import '@fontsource/open-sans/latin-400.css';
+import '@fontsource/open-sans/latin-400-italic.css';
+import '@fontsource/open-sans/latin-600.css';
+import '@fontsource/open-sans/latin-700.css';
+import '@fontsource/open-sans/latin-700-italic.css';
+import { NAME, TAGLINE, SITE, IS_TEST } from '../lib/site.js';
+import { pages } from '../lib/content.js';
+import Sidebar from '../components/Sidebar.astro';
+const { title, description, url, bodyClass = '', type = 'website', image, index = false } = Astro.props;
+const menu = [{ title: 'Home', url: '/' }, ...pages.map((p) => ({ title: p.title, url: `/${p.slug}/` }))];
+const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  {description && <meta name="description" content={description} />}
+  {IS_TEST && <meta name="robots" content="noindex" />}
+  {url && <link rel="canonical" href={SITE + url} />}
+  <link rel="alternate" type="application/rss+xml" title={`${NAME} » Feed`} href="/feed/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/theme/font-awesome.min.css" />
+  <link rel="stylesheet" href="/theme/fruitful.css" />
+  <link rel="stylesheet" href="/theme/site.css" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title ?? NAME} />
+  {url && <meta property="og:url" content={SITE + url} />}
+  {description && <meta property="og:description" content={description} />}
+  {image && <meta property="og:image" content={SITE + image} />}
+  <meta property="og:site_name" content={NAME} />
+</head>
+<body class={`${bodyClass} wp-theme-fruitful group-blog responsive`}>
+  <div id="page-header" class="hfeed site">
+    <div class="head-container">
+      <div class="container">
+        <div class="sixteen columns">
+          <header id="masthead" class="site-header" role="banner">
+            <div class="header-hgroup left-pos">
+              <a href="/" title={TAGLINE} rel="home"><img class="logo" src="/theme/logo.svg" width="349" height="88" alt={`${NAME}: ${TAGLINE}`} /></a>
+            </div>
+            <div class="menu-wrapper right-pos">
+              <nav class="site-navigation main-navigation" aria-label="Main">
+                <div class="menu"><ul>
+                  {menu.map((m) => <li class={m.url === url ? 'current_page_item' : ''}><a href={m.url}>{m.title}</a></li>)}
+                </ul></div>
+                <select class="select-menu" aria-label="Navigate to">
+                  <option value="">Navigate to...</option>
+                  {menu.map((m) => <option value={m.url} selected={m.url === url}>{m.title}</option>)}
+                </select>
+              </nav>
+            </div>
+          </header>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="page" class="page-container">
+    <div class="container">
+      <div class="sixteen columns">
+        <div class="eleven columns alpha">
+          <div id="primary" class="content-area">
+            <main id="content" class="site-content" data-pagefind-body={index || undefined}>
+              <slot />
+            </main>
+          </div>
+        </div>
+        <div class="five columns omega">
+          <div id="secondary" class="widget-area" role="complementary">
+            <Sidebar full={bodyClass === 'page'} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer id="colophon" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="sixteen columns">
+        <div class="site-info">Fruitful theme by <a href="https://github.com/Fruitfulcode/Fruitful">fruitfulcode</a></div>
+        <div class="ff-social-icon social-icon">
+          <a class="facebook" title="facebook" href="https://www.facebook.com/malariamuseum" target="_blank" rel="noopener"><i class="fa"></i></a>
+          <a class="twitter" title="twitter" href="https://twitter.com/malariamuseum" target="_blank" rel="noopener"><i class="fa"></i></a>
+          <a class="linkedin" title="linkedin" href="https://www.linkedin.com/company/the-malaria-museum" target="_blank" rel="noopener"><i class="fa"></i></a>
+        </div>
+      </div>
+    </div>
+    <div id="back-top"><a rel="nofollow" href="#page-header" title="Back to top">&uarr;</a></div>
+  </footer>
+  <script is:inline>
+    document.querySelectorAll('.select-menu, #country').forEach((el) => el.addEventListener('change', () => { if (el.value) location.href = el.value; }));
+    // Same behaviour as the theme: stack the header on small screens, show "back to top" at the end of the page.
+    (() => {
+      const boxes = [['.header-hgroup', 'left-pos'], ['.menu-wrapper', 'right-pos']];
+      const layout = () => boxes.forEach(([s, wide]) => {
+        const el = document.querySelector(s), small = innerWidth <= 767;
+        el.classList.toggle('center-pos', small); el.classList.toggle(wide, !small);
+      });
+      const top = document.getElementById('back-top');
+      const end = () => { top.style.display = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2 ? 'block' : 'none'; };
+      addEventListener('resize', layout); addEventListener('scroll', end, { passive: true }); layout(); end();
+    })();
+  </script>
+</body>
+</html>

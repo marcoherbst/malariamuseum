@@ -1,0 +1,13 @@
+---
+import Listing from '../components/Listing.astro';
+import { posts, paginate } from '../lib/content.js';
+---
+<Listing page={paginate('/', posts)[0]} />
+<script is:inline>
+  // Old WordPress addresses: /?s=words and /?country=Name
+  (() => {
+    const q = new URLSearchParams(location.search), here = location.pathname;
+    if (q.get('s')) location.replace(`${here}search/?s=${encodeURIComponent(q.get('s'))}`);
+    else if (q.get('country')) location.replace(`${here}country/${q.get('country').toLowerCase().replace(/ /g, '-')}/`);
+  })();
+</script>

@@ -1,0 +1,36 @@
+---
+import SearchBox from './SearchBox.astro';
+import { months, categories, countries } from '../lib/content.js';
+// Pages such as About get the fuller sidebar; posts and listings get search and archives.
+const { full } = Astro.props;
+const Title = full ? 'h3' : 'h1';
+---
+{full && (
+  <aside class="widget widget_categories">
+    <h3 class="widget-title">Categories</h3>
+    <ul>{categories.map((c) => <li class="cat-item"><a href={c.url}>{c.name}</a> ({c.posts.length})</li>)}</ul>
+  </aside>
+)}
+{!full && <SearchBox />}
+<aside id="archives" class="widget widget_archive">
+  <Title class="widget-title">Archives</Title>
+  <ul>{months.map((m) => <li><a href={m.url}>{m.name}</a>{full && ` (${m.posts.length})`}</li>)}</ul>
+</aside>
+{full && (
+  <Fragment>
+    <aside class="widget widget_text">
+      <div class="textwidget">
+        <p align="center"><i>“A good museum attracts, entertains, arouses curiosity, leads to questioning-and thus promotes learning.”</i></p>
+        <p align="center">John Cotton Dana</p>
+      </div>
+    </aside>
+    <SearchBox />
+    <aside id="countries" class="widget country_widget">
+      <h3 class="widget-title">Countries</h3>
+      <select id="country" aria-label="Countries">
+        <option value="/">All</option>
+        {countries.map((c) => <option value={c.url}>{c.name} ({c.posts.length})</option>)}
+      </select>
+    </aside>
+  </Fragment>
+)}

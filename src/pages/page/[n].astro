@@ -1,0 +1,6 @@
+---
+import Listing from '../../components/Listing.astro';
+import { posts, paginate } from '../../lib/content.js';
+export const getStaticPaths = () => paginate('/', posts).slice(1).map((page) => ({ params: { n: String(page.number) }, props: { page } }));
+---
+<Listing page={Astro.props.page} />

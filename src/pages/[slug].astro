@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Share from '../components/Share.astro';
+import { SITE } from '../lib/site.js';
+import { pages } from '../lib/content.js';
+export const getStaticPaths = () => pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+const { page } = Astro.props;
+const url = `/${page.slug}/`;
+---
+<Base title={page.title} description={page.description} url={url} bodyClass="page" index>
+  <article class="page type-page hentry">
+    <header class="entry-header"><h1 class="entry-title">{page.title}</h1></header>
+    <div class="entry-content">
+      <Fragment set:html={page.body} />
+      <Share title={page.title} url={SITE + url} />
+    </div>
+  </article>
+</Base>

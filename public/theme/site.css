@@ -1,0 +1,75 @@
+/* Malaria Museum settings for the Fruitful theme (colours, fonts, sizes). */
+h1 {font-size : 27px;}
+h2 {font-size : 23px;}
+h3 {font-size : 20px;}
+h4 {font-size : 17px;}
+h5 {font-size : 14px;}
+h6 {font-size : 12px;}
+h1, h2, h3, h4, h5, h6 {font-family : Open Sans, sans-serif;}
+.main-navigation a {font-family : Open Sans, sans-serif; color : #333333;}
+.main-navigation ul:not(.sub-menu) > li > a, .main-navigation ul:not(.sub-menu) > li:hover > a { font-size : 14px;}
+.main-navigation {background-color : #ffffff;}
+#header_language_select a {font-family : Open Sans, sans-serif;}
+body {font-size : 14px; font-family : Open Sans, sans-serif;}
+body { background-color : #ffffff;}
+.page-container .container {background-color : #ffffff;}
+.head-container, .head-container.fixed{background-color : #ffffff;}
+.head-container {min-height : 84px;}
+.head-container {position : relative;}
+.main-navigation ul li.current_page_item a, .main-navigation ul li.current-menu-ancestor a, .main-navigation ul li.current-menu-item a, .main-navigation ul li.current-menu-parent a, .main-navigation ul li.current_page_parent a {background-color : #d1010e;}
+.main-navigation ul li.current_page_item a, .main-navigation ul li.current-menu-ancestor a, .main-navigation ul li.current-menu-item a, .main-navigation ul li.current-menu-parent a, .main-navigation ul li.current_page_parent a {color : #ffffff;}
+.main-navigation ul > li:hover>a {background-color : #d1010e; color : #ffffff;}
+#masthead .main-navigation ul > li > ul > li > a {background-color : #ffffff; color : #333333;}
+#masthead .main-navigation ul > li > ul > li:hover > a {background-color : #F15A23; color : #333333;}
+#masthead .main-navigation ul > li ul > li.current-menu-item > a {background-color : #F15A23; color : #333333;}
+#masthead div .main-navigation ul > li > ul > li > ul a {background-color : #ffffff; color : #333333;}
+#masthead div .main-navigation ul > li > ul > liul li:hover a {background-color : #F15A23; color : #333333;}
+#lang-select-block li ul li a{background-color : #ffffff; color : #333333;}
+#lang-select-block li ul li a:hover{background-color : #F15A23; color : #333333;}
+#lang-select-block li ul li.active a{background-color : #F15A23; color : #333333;}
+#header_language_select ul li.current > a { color : #333333;}
+#header_language_select { background-color : #ffffff;}
+#header_language_select ul li.current:hover > a { background-color : #d1010e;color : #ffffff;}
+body {color : #333333;}
+#page .container #secondary .widget h3.widget-title, #page .container #secondary .widget h1.widget-title, header.post-header .post-title{border-color : #d1010e;}
+body.single-product #page .related.products h2{border-bottom-color : #d1010e;}
+a {color : #666666;}
+#page .container #secondary>.widget_nav_menu>div>ul>li ul>li>a:before {color : #666666;}
+#page .container #secondary .widget ul li.cat-item a:before {color : #666666;}
+html[dir="rtl"] #page .container #secondary>.widget_nav_menu>div>ul>li ul>li>a:after {color : #666666;}
+html[dir="rtl"] #page .container #secondary .widget ul li.cat-item a:after {color : #666666;}
+a:hover {color : #d1010e;}
+#page .container #secondary>.widget_nav_menu li.current-menu-item>a {color : #d1010e;}
+#page .container #secondary>.widget_nav_menu>div>ul>li ul>li>a:hover:before,#page .container #secondary>.widget_nav_menu>div>ul>li ul>li.current-menu-item>a:before,#page .container #secondary>.widget_nav_menu>div>ul>li ul>li.current-menu-item>a:hover:before{color : #d1010e;}
+#page .container #secondary .widget ul li.current-cat>a,#page .container #secondary .widget ul li.cat-item ul li.current-cat a:before,#page .container #secondary .widget ul li.cat-item a:hover:before{color : #d1010e;}
+html[dir="rtl"] #page .container #secondary>.widget_nav_menu>div>ul>li ul>li>a:hover:after,html[dir="rtl"] #page .container #secondary>.widget_nav_menu>div>ul>li ul>li.current-menu-item>a:after,html[dir="rtl"] #page .container #secondary>.widget_nav_menu>div>ul>li ul>li.current-menu-item>a:hover:after{color : #d1010e;}
+html[dir="rtl"] #page .container #secondary .widget ul li.current-cat>a,html[dir="rtl"] #page .container #secondary .widget ul li.current-cat>a:after,html[dir="rtl"] #page .container #secondary .widget ul li.cat-item a:hover:after{color : #d1010e;}
+a:focus {color : #d1010e;}
+a:active{color : #d1010e;}
+.blog_post .date_of_post{background : none repeat scroll 0 0 #d1010e;}
+.blog_post .date_of_post{color : #ffffff;}
+button, input[type="button"], input[type="submit"], input[type="reset"], .wc-proceed-to-checkout a{background-color : #666666 !important;}
+body a.btn.btn-primary, body button.btn.btn-primary, body input[type="button"].btn.btn-primary , body input[type="submit"].btn.btn-primary {background-color : #666666 !important;}
+.nav-links.shop .pages-links .page-numbers, .nav-links.shop .nav-next a, .nav-links.shop .nav-previous a, .woocommerce .return-to-shop .button {background-color : #666666 !important;}
+button:hover, button:active, button:focus{background-color : #d1010e !important;}
+input[type="button"]:hover, input[type="button"]:active, input[type="button"]:focus{background-color : #d1010e !important;}
+input[type="submit"]:hover, input[type="submit"]:active, input[type="submit"]:focus, .wc-proceed-to-checkout a:focus, .wc-proceed-to-checkout a:hover, .wc-proceed-to-checkout a:active{background-color : #d1010e !important;}
+input[type="reset"]:hover, input[type="reset"]:active, input[type="reset"]:focus{background-color : #d1010e !important;}
+body a.btn.btn-primary:hover, body button.btn.btn-primary:hover, body input[type="button"].btn.btn-primary:hover , body input[type="submit"].btn.btn-primary:hover {background-color : #d1010e !important;}
+.nav-links.shop .pages-links .page-numbers:hover, .nav-links.shop .nav-next a:hover, .nav-links.shop .nav-previous a:hover, .nav-links.shop .pages-links .page-numbers.current, .woocommerce .return-to-shop .button:hover {background-color : #d1010e !important;}
+.social-icon>a>i{background:#333333}
+.social-icon>a>i{color:#ffffff}
+
+/* Additions for the static site */
+.header-hgroup .logo{width:220px;max-width:100%;height:auto;display:block}
+.header-hgroup{padding:4px 0}
+@media only screen and (max-width:767px){.header-hgroup .logo{width:260px;margin:0 auto}}
+.entry-content iframe{max-width:100%}
+.entry-content img,.wp-caption{max-width:100%}
+.entry-content img{height:auto}
+.media-gone{padding:14px 18px;background:#f3f3f3;border-left:3px solid #d1010e}
+.share{margin:24px 0 8px;font-size:13px}
+.share span{font-weight:700;margin-right:8px}
+.share a{display:inline-block;padding:4px 12px;margin-right:6px;border:1px solid #ccc;border-radius:3px;text-decoration:none}
+.results li{margin:0 0 18px}
+.widget select{width:100%;padding:6px;border:1px solid #e3e3e3;background:#f9f9f9;color:#777}
