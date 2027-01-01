@@ -1,6 +1,6 @@
 ---
 import '@fontsource-variable/hanken-grotesk';
-import { NAME, TAGLINE, SITE, IS_TEST, EMAIL } from '../lib/site.js';
+import { NAME, TAGLINE, SITE, IS_TEST } from '../lib/site.js';
 import { pages } from '../lib/content.js';
 const { title, description, url, type = 'website', image, index = false, current, noindex = false } = Astro.props;
 const main = [['/collection/', 'Collection'], ['/stories/', 'Stories'], ['/about/', 'About'], ['/search/', 'Search']];
@@ -38,10 +38,6 @@ const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
     <slot />
   </main>
   <footer class="foot">
-    <div>
-      <p class="ask">Have something for the museum?</p>
-      <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-    </div>
     <nav aria-label="More pages">
       {[...main.slice(0, 3), ...more].map(([u, t]) => <a href={u}>{t}</a>)}
       <a href="https://www.facebook.com/malariamuseum" rel="noopener">Facebook</a>

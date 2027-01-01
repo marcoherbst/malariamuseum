@@ -17,8 +17,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12}
 .top nav a{padding:12px 0;font-weight:500;font-size:17px;color:var(--ink);text-decoration:none}
 .top nav a:hover,.top nav a[aria-current]{color:var(--red)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding:56px var(--side);background:var(--pale)}
-.foot .ask{margin:0 0 8px;font-size:26px;line-height:1.25;font-weight:500}
-.foot nav{display:flex;flex-wrap:wrap;gap:0 26px;max-width:620px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 26px}
 .foot nav a{padding:10px 0;font-size:16px;color:var(--ink)}.foot nav a:hover{color:var(--red)}
 
 .wrap{padding:0 var(--side) 104px}
