@@ -1,18 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Search" bodyClass="search">
-  <header class="page-header"><h1 class="page-title">Search Results for: <span id="q"></span></h1></header>
-  <div class="entry-content"><p id="status" role="status">Searching...</p><ul class="results" id="results"></ul></div>
+<Base title="Search" url="/search/" noindex>
+  <div class="head"><h1>Search</h1>
+  <form method="get" action="/search/" role="search" class="find">
+    <label for="s">Search the museum</label>
+    <input type="search" name="s" id="s" /><button type="submit">Search</button>
+  </form></div>
+  <div class="wrap text"><p id="status" role="status"></p><ul class="results" id="results"></ul></div>
   <script is:inline type="module">
     const base = document.querySelector('link[rel=icon]').getAttribute('href').replace('/favicon.svg', '');
     const q = new URLSearchParams(location.search).get('s')?.trim() ?? '';
     const status = document.getElementById('status'), list = document.getElementById('results');
-    document.getElementById('q').textContent = q;
     document.getElementById('s').value = q;
-    try {
+    if (q) try {
+      status.textContent = 'Searching...';
       const pagefind = await import(`${base}/pagefind/pagefind.js`);
-      const found = q ? await Promise.all((await pagefind.search(q)).results.slice(0, 50).map((r) => r.data())) : [];
+      const found = await Promise.all((await pagefind.search(q)).results.slice(0, 50).map((r) => r.data()));
       status.textContent = found.length ? `${found.length} found` : 'Nothing matched. Try different words.';
       for (const r of found) {
         const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('div');

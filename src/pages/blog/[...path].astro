@@ -1,24 +1,31 @@
 ---
 // Single posts and every archive (month, year, category, tag, author).
 import Base from '../../layouts/Base.astro';
-import Post from '../../components/Post.astro';
+import Article from '../../components/Article.astro';
+import Card from '../../components/Card.astro';
 import Listing from '../../components/Listing.astro';
 import { posts, archives, paginate } from '../../lib/content.js';
 export function getStaticPaths() {
   const path = (url) => ({ path: url.replace(/^\/blog\/|\/$/g, '') });
   return [
-    ...posts.map((post, i) => ({ params: path(post.url), props: { post, newer: posts[i - 1], older: posts[i + 1] } })),
+    ...posts.map((post) => ({ params: path(post.url), props: { post } })),
     ...archives.flatMap((archive) => paginate(archive.url, archive.posts).map((page) => ({ params: path(page.url), props: { page, archive } }))),
   ];
 }
-const { post, newer, older, page, archive } = Astro.props;
+const { post, page, archive } = Astro.props;
+let more = [];
+if (post) {
+  // Three more from the same section, starting after this one.
+  const same = posts.filter((p) => p.section === post.section), at = same.indexOf(post);
+  more = [1, 2, 3].map((n) => same[(at + n) % same.length]).filter((p, i, all) => p !== post && all.indexOf(p) === i);
+}
 ---
 {post ? (
-  <Base title={post.title} description={post.description} url={post.url} type="article" image={post.image?.src} bodyClass="single single-post" index>
-    <Post post={post} single />
-    <nav id="nav-below" class="site-navigation post-navigation" aria-label="Posts" data-pagefind-ignore>
-      {older && <div class="nav-previous"><a href={older.url} rel="prev"><span class="meta-nav">&larr;</span> {older.title}</a></div>}
-      {newer && <div class="nav-next"><a href={newer.url} rel="next">{newer.title} <span class="meta-nav">&rarr;</span></a></div>}
-    </nav>
+  <Base title={post.title} description={post.description} url={post.url} type="article" image={post.cover?.src} index current={post.inCollection ? '/collection/' : '/stories/'}>
+    <Article title={post.title} view={post.view} note={post.section === 'news' ? post.monthYear : post.note} />
+    <section class="wrap more" data-pagefind-ignore>
+      <div class="row"><h2>{post.inCollection ? 'More from the collection' : 'More stories'}</h2><a href={post.inCollection ? '/collection/' : '/stories/'}>See all</a></div>
+      <div class="grid three">{more.map((p) => <Card post={p} />)}</div>
+    </section>
   </Base>
 ) : <Listing page={page} archive={archive} />}

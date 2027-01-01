@@ -1,15 +1,17 @@
 ---
+// Old blog listings (months, categories, tags, countries). Their addresses still work,
+// but the site no longer links to them.
 import Base from '../layouts/Base.astro';
-import Post from './Post.astro';
+import Card from './Card.astro';
 const { page, archive } = Astro.props;
 const suffix = page.number > 1 ? `Page ${page.number}` : '';
-const title = [archive?.name, suffix].filter(Boolean).join(' – ') || undefined;
+const title = [archive?.name ?? 'All posts', suffix].filter(Boolean).join(' – ');
 ---
-<Base title={title} url={page.url} bodyClass={archive?.bodyClass ?? 'home blog'}>
-  {archive && <header class="page-header"><h1 class="page-title">{archive.label}: <span>{archive.name}</span></h1></header>}
-  {page.posts.map((post) => <Post post={post} />)}
-  <nav id="nav-below" class="site-navigation paging-navigation" aria-label="Posts">
-    {page.older && <div class="nav-previous"><a href={page.older}><span class="meta-nav">&larr;</span> Older posts</a></div>}
-    {page.newer && <div class="nav-next"><a href={page.newer}>Newer posts <span class="meta-nav">&rarr;</span></a></div>}
-  </nav>
+<Base title={title} url={page.url} noindex>
+  <div class="head"><h1>{archive?.name ?? 'All posts'}</h1></div>
+  <div class="wrap"><div class="grid">{page.posts.map((post) => <Card post={post} />)}</div>
+  <nav class="pager" aria-label="Posts">
+    {page.newer && <a href={page.newer}>Newer</a>}
+    {page.older && <a href={page.older}>Older</a>}
+  </nav></div>
 </Base>

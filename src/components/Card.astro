@@ -1,0 +1,16 @@
+---
+import { sized } from '../lib/photos.js';
+const { post, wide = false, story = !post.inCollection } = Astro.props;
+const c = post.cover, size = wide ? 960 : 640;
+// Small pictures are shown at their own size on a plain ground, not stretched.
+const small = c && c.width < 280;
+const line = story ? post.blurb : post.note;
+---
+<a class:list={['card', { wide, story }]} href={post.url} data-group={post.section}>
+  {c
+    ? <img class:list={[{ contain: post.fit === 'contain', small }]} src={sized(c.src, size)} width={c.width} height={c.height} alt="" loading="lazy" />
+    : <span class="blank" aria-hidden="true"></span>}
+  <span class="name">{post.title}</span>
+  {post.section === 'news' && <span class="note">{post.monthYear}</span>}
+  {line && <span class="note">{line}</span>}
+</a>

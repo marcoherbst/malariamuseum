@@ -1,13 +1,42 @@
 ---
-import Listing from '../components/Listing.astro';
-import { posts, paginate } from '../lib/content.js';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { posts } from '../lib/content.js';
+import { sized } from '../lib/photos.js';
+import { BIG, SMALL, STORY } from '../data/home.js';
+const get = (slugs) => slugs.map((s) => posts.find((p) => p.slug === s) ?? (() => { throw new Error(`src/data/home.js: no post called ${s}`); })());
+const pic = (n) => `/wp-content/uploads/2014/05/${n}.jpg`;
 ---
-<Listing page={paginate('/', posts)[0]} />
-<script is:inline>
-  // Old WordPress addresses: /?s=words and /?country=Name
-  (() => {
-    const q = new URLSearchParams(location.search), here = location.pathname;
-    if (q.get('s')) location.replace(`${here}search/?s=${encodeURIComponent(q.get('s'))}`);
-    else if (q.get('country')) location.replace(`${here}country/${q.get('country').toLowerCase().replace(/ /g, '-')}/`);
-  })();
-</script>
+<Base url="/" description="A museum of the posters, medicines, quack cures and cartoons people have made about one small insect." image={pic(18)}>
+  <section class="hero">
+    <img src={sized(pic(18), 1800)} width="1447" height="1080" alt="Sculpture of a mosquito with a curved horn body" />
+    <div><h1>Let’s make malaria history</h1><a class="button" href="/collection/">See the collection</a></div>
+  </section>
+  <section class="intro">
+    <p class="big">A museum of the posters, medicines, quack cures and cartoons people have made about one small insect.</p>
+    <p>Through entertaining, fun and interactive exhibits, both physical and online, the museum will educate the visitor about the history of malaria, its importance as a disease, current efforts to control it and future prospects regarding its eradication.</p>
+  </section>
+  <section class="wrap">
+    <div class="row"><h2>From the collection</h2><a href="/collection/">All objects</a></div>
+    <div class="grid two">{get(BIG).map((post) => <Card post={post} wide />)}</div>
+    <div class="grid three">{get(SMALL).map((post) => <Card post={post} />)}</div>
+  </section>
+  <section class="band">
+    <img src={sized(pic(68), 1200)} width="1600" height="1067" alt="Visitors at the opening night of the pop-up museum" loading="lazy" />
+    <div><h2>The museum came to Grafton Street</h2>
+    <p>Dublin’s own pop-up Malaria Museum opened at the top of Grafton Street on 25 April 2014, World Malaria Day, with historical artefacts and interactive art works.</p>
+    <a href="/exhibits-themes/">See the pop-up</a></div>
+  </section>
+  <section class="wrap">
+    <div class="row"><h2>Stories</h2><a href="/stories/">All stories</a></div>
+    <div class="grid three">{get(STORY).map((post) => <Card post={post} />)}</div>
+  </section>
+  <script is:inline>
+    // Old WordPress addresses: /?s=words and /?country=Name
+    (() => {
+      const q = new URLSearchParams(location.search), here = location.pathname;
+      if (q.get('s')) location.replace(`${here}search/?s=${encodeURIComponent(q.get('s'))}`);
+      else if (q.get('country')) location.replace(`${here}country/${q.get('country').toLowerCase().replace(/ /g, '-')}/`);
+    })();
+  </script>
+</Base>

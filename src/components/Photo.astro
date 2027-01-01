@@ -1,0 +1,7 @@
+---
+// One photo that opens larger when clicked.
+import { sized } from '../lib/photos.js';
+const { photo, size = 960, eager = false, class: cls, style } = Astro.props;
+const w = Math.min(size, photo.width), h = Math.round((photo.height * w) / photo.width);
+---
+<a class={cls} style={style} href={sized(photo.src, 1800)} data-photo={photo.caption ?? ''} aria-label={photo.alt ? undefined : 'Enlarge photo'}><img src={sized(photo.src, size)} width={w} height={h} alt={photo.alt} loading={eager ? undefined : 'lazy'} /></a>

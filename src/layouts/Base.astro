@@ -1,15 +1,10 @@
 ---
-import '@fontsource/open-sans/latin-300.css';
-import '@fontsource/open-sans/latin-400.css';
-import '@fontsource/open-sans/latin-400-italic.css';
-import '@fontsource/open-sans/latin-600.css';
-import '@fontsource/open-sans/latin-700.css';
-import '@fontsource/open-sans/latin-700-italic.css';
-import { NAME, TAGLINE, SITE, IS_TEST } from '../lib/site.js';
+import '@fontsource-variable/hanken-grotesk';
+import { NAME, TAGLINE, SITE, IS_TEST, EMAIL } from '../lib/site.js';
 import { pages } from '../lib/content.js';
-import Sidebar from '../components/Sidebar.astro';
-const { title, description, url, bodyClass = '', type = 'website', image, index = false } = Astro.props;
-const menu = [{ title: 'Home', url: '/' }, ...pages.map((p) => ({ title: p.title, url: `/${p.slug}/` }))];
+const { title, description, url, type = 'website', image, index = false, current, noindex = false } = Astro.props;
+const main = [['/collection/', 'Collection'], ['/stories/', 'Stories'], ['/about/', 'About'], ['/search/', 'Search']];
+const more = pages.filter((p) => p.slug !== 'about').map((p) => [`/${p.slug}/`, p.nav ?? p.title]);
 const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
 ---
 <!doctype html>
@@ -19,12 +14,10 @@ const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
-  {IS_TEST && <meta name="robots" content="noindex" />}
+  {(IS_TEST || noindex) && <meta name="robots" content="noindex" />}
   {url && <link rel="canonical" href={SITE + url} />}
   <link rel="alternate" type="application/rss+xml" title={`${NAME} » Feed`} href="/feed/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/theme/font-awesome.min.css" />
-  <link rel="stylesheet" href="/theme/fruitful.css" />
   <link rel="stylesheet" href="/theme/site.css" />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title ?? NAME} />
@@ -33,74 +26,57 @@ const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
   {image && <meta property="og:image" content={SITE + image} />}
   <meta property="og:site_name" content={NAME} />
 </head>
-<body class={`${bodyClass} wp-theme-fruitful group-blog responsive`}>
-  <div id="page-header" class="hfeed site">
-    <div class="head-container">
-      <div class="container">
-        <div class="sixteen columns">
-          <header id="masthead" class="site-header" role="banner">
-            <div class="header-hgroup left-pos">
-              <a href="/" title={TAGLINE} rel="home"><img class="logo" src="/theme/logo.svg" width="349" height="88" alt={`${NAME}: ${TAGLINE}`} /></a>
-            </div>
-            <div class="menu-wrapper right-pos">
-              <nav class="site-navigation main-navigation" aria-label="Main">
-                <div class="menu"><ul>
-                  {menu.map((m) => <li class={m.url === url ? 'current_page_item' : ''}><a href={m.url}>{m.title}</a></li>)}
-                </ul></div>
-                <select class="select-menu" aria-label="Navigate to">
-                  <option value="">Navigate to...</option>
-                  {menu.map((m) => <option value={m.url} selected={m.url === url}>{m.title}</option>)}
-                </select>
-              </nav>
-            </div>
-          </header>
-        </div>
-      </div>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a href="/" class="logo"><img src="/theme/logo.svg" width="214" height="54" alt={`${NAME}, home`} /></a>
+    <nav aria-label="Main">
+      {main.map(([u, t]) => <a href={u} aria-current={(current ?? url) === u ? 'true' : undefined}>{t}</a>)}
+    </nav>
+  </header>
+  <main id="content" data-pagefind-body={index || undefined}>
+    <slot />
+  </main>
+  <footer class="foot">
+    <div>
+      <p class="ask">Have something for the museum?</p>
+      <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
     </div>
-  </div>
-  <div id="page" class="page-container">
-    <div class="container">
-      <div class="sixteen columns">
-        <div class="eleven columns alpha">
-          <div id="primary" class="content-area">
-            <main id="content" class="site-content" data-pagefind-body={index || undefined}>
-              <slot />
-            </main>
-          </div>
-        </div>
-        <div class="five columns omega">
-          <div id="secondary" class="widget-area" role="complementary">
-            <Sidebar full={bodyClass === 'page'} />
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <footer id="colophon" class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="sixteen columns">
-        <div class="site-info">Fruitful theme by <a href="https://github.com/Fruitfulcode/Fruitful">fruitfulcode</a></div>
-        <div class="ff-social-icon social-icon">
-          <a class="facebook" title="facebook" href="https://www.facebook.com/malariamuseum" target="_blank" rel="noopener"><i class="fa"></i></a>
-          <a class="twitter" title="twitter" href="https://twitter.com/malariamuseum" target="_blank" rel="noopener"><i class="fa"></i></a>
-          <a class="linkedin" title="linkedin" href="https://www.linkedin.com/company/the-malaria-museum" target="_blank" rel="noopener"><i class="fa"></i></a>
-        </div>
-      </div>
-    </div>
-    <div id="back-top"><a rel="nofollow" href="#page-header" title="Back to top">&uarr;</a></div>
+    <nav aria-label="More pages">
+      {[...main.slice(0, 3), ...more].map(([u, t]) => <a href={u}>{t}</a>)}
+      <a href="https://www.facebook.com/malariamuseum" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/malariamuseum" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/company/the-malaria-museum" rel="noopener">LinkedIn</a>
+    </nav>
   </footer>
+  <dialog id="viewer" aria-label="Photo">
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="close" aria-label="Close">×</button>
+    <button type="button" class="prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="next" aria-label="Next photo">›</button>
+  </dialog>
   <script is:inline>
-    document.querySelectorAll('.select-menu, #country').forEach((el) => el.addEventListener('change', () => { if (el.value) location.href = el.value; }));
-    // Same behaviour as the theme: stack the header on small screens, show "back to top" at the end of the page.
+    // Click a photo to enlarge it. Arrow keys move through the photos on the page.
     (() => {
-      const boxes = [['.header-hgroup', 'left-pos'], ['.menu-wrapper', 'right-pos']];
-      const layout = () => boxes.forEach(([s, wide]) => {
-        const el = document.querySelector(s), small = innerWidth <= 767;
-        el.classList.toggle('center-pos', small); el.classList.toggle(wide, !small);
-      });
-      const top = document.getElementById('back-top');
-      const end = () => { top.style.display = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2 ? 'block' : 'none'; };
-      addEventListener('resize', layout); addEventListener('scroll', end, { passive: true }); layout(); end();
+      const links = [...document.querySelectorAll('a[data-photo]')], box = document.getElementById('viewer');
+      if (!links.length || !box.showModal) return;
+      const img = box.querySelector('img'), cap = box.querySelector('figcaption');
+      let at = 0;
+      const show = (i) => {
+        at = (i + links.length) % links.length;
+        const a = links[at], small = a.querySelector('img');
+        img.src = a.href; img.alt = small.alt; cap.textContent = a.dataset.photo;
+      };
+      links.forEach((a, i) => a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); show(i); box.showModal();
+      }));
+      box.querySelectorAll('.prev, .next').forEach((b) => { b.hidden = links.length < 2; });
+      box.querySelector('.prev').addEventListener('click', () => show(at - 1));
+      box.querySelector('.next').addEventListener('click', () => show(at + 1));
+      box.addEventListener('click', (e) => { if (!e.target.closest('button') && e.target !== img) box.close(); });
+      box.querySelector('.close').addEventListener('click', () => box.close());
+      box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
     })();
   </script>
 </body>

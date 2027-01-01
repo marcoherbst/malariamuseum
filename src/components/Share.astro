@@ -1,9 +1,0 @@
----
-const { title, url } = Astro.props;
-const u = encodeURIComponent(url);
----
-<div class="share" data-pagefind-ignore>
-  <span>Share this:</span>
-  <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="nofollow noopener">Facebook</a>
-  <a href={`https://x.com/intent/post?url=${u}&text=${encodeURIComponent(title)}`} target="_blank" rel="nofollow noopener">X</a>
-</div>

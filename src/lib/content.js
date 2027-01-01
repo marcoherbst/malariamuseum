@@ -4,6 +4,13 @@ import * as yaml from 'js-yaml';
 import { marked } from 'marked';
 import taxonomy from '../data/taxonomy.json';
 import { PER_PAGE } from './site.js';
+import { layout, photo } from './body.js';
+
+// Where a post appears: the collection, or the stories.
+export const COLLECTION = [['posters', 'Posters and signs'], ['objects', 'Objects'], ['papers', 'Books and papers'], ['film', 'Film and audio']];
+export const STORIES = [['articles', 'Articles'], ['field', 'In the field'], ['news', 'News and events']];
+const SECTIONS = Object.fromEntries([...COLLECTION, ...STORIES]);
+const short = (s, n = 150) => { const t = (s ?? '').replace(/\s*…$/, ''); return t.length <= n && t === s ? t : `${t.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s,.;:–-]+$/, '')}…`; };
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -27,8 +34,19 @@ export const posts = Object.entries(import.meta.glob('../content/posts/*.{html,m
     if (!p.date) throw new Error(`${file}: needs a date`);
     const iso = p.date instanceof Date ? p.date.toISOString().slice(0, 19) : String(p.date);
     const [year, month, day] = iso.slice(0, 10).split('-');
+    const section = p.section ?? 'news';
+    if (!SECTIONS[section]) throw new Error(`${file}: section must be one of ${Object.keys(SECTIONS).join(', ')}`);
+    const view = layout(p.body, p.title);
+    // The picture on its card: the largest copy of the main photo.
+    const own = p.image && photo(p.image.src, p.image.alt);
+    const first = view.lead ?? view.set?.[0].photos[0] ?? view.blocks.find((b) => b.photos)?.photos[0];
+    const cover = [own, first].filter(Boolean).sort((a, b) => b.width - a.width)[0] ?? null;
     return {
-      ...p, iso, year, month, day,
+      ...p, iso, section, view, cover,
+      sectionName: SECTIONS[section],
+      inCollection: COLLECTION.some(([k]) => k === section),
+      blurb: p.summary ?? (p.description ? short(p.description) : ''),
+      monthYear: `${MONTHS[month - 1]} ${year}`, year, month, day,
       monthShort: MONTHS[month - 1].slice(0, 3),
       url: `/blog/${year}/${month}/${day}/${p.slug}/`,
       categories: terms(p.categories?.length ? p.categories : ['Uncategorized'], 'categories'),
@@ -39,7 +57,7 @@ export const posts = Object.entries(import.meta.glob('../content/posts/*.{html,m
   .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : (b.wpId ?? 0) - (a.wpId ?? 0)));
 
 export const pages = Object.entries(import.meta.glob('../content/pages/*.{html,md}', { query: '?raw', import: 'default', eager: true }))
-  .map(([file, raw]) => parse(file, raw))
+  .map(([file, raw]) => { const p = parse(file, raw); return { ...p, view: layout(p.body, p.title, p.slug === 'about') }; })
   .sort((a, b) => (a.menuOrder ?? 99) - (b.menuOrder ?? 99));
 
 const groupBy = (list, keyOf) => {

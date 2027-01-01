@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import { posts, STORIES } from '../lib/content.js';
+import { STORY } from '../data/home.js';
+const order = STORIES.map(([k]) => k);
+const rank = (p) => { const i = STORY.indexOf(p.slug); return i < 0 ? 10 + order.indexOf(p.section) : i; };
+const list = posts.filter((p) => !p.inCollection).sort((a, b) => rank(a) - rank(b));
+---
+<Base title="Stories" description="Articles, notes from the field, and news and events from the Malaria Museum." url="/stories/">
+  <div class="head"><h1>Stories</h1></div>
+  <div class="wrap"><Wall posts={list} groups={STORIES} label="Show" /></div>
+</Base>

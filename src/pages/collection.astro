@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import { posts, COLLECTION } from '../lib/content.js';
+import { FIRST } from '../data/home.js';
+const rank = (p) => { const i = FIRST.indexOf(p.slug); return i < 0 ? 99 : i; };
+const list = posts.filter((p) => p.inCollection).sort((a, b) => rank(a) - rank(b));
+---
+<Base title="The collection" description="Posters, medicines, quack cures, books and films about malaria." url="/collection/">
+  <div class="head"><h1>The collection</h1></div>
+  <div class="wrap"><Wall posts={list} groups={COLLECTION} label="Show" /></div>
+</Base>

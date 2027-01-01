@@ -1,0 +1,14 @@
+---
+import Photo from './Photo.astro';
+import { sized } from '../lib/photos.js';
+const { blocks } = Astro.props;
+---
+{blocks.map((b) => {
+  if (b.type === 'text') return <Fragment set:html={b.html} />;
+  if (b.type === 'video') return <div class="video"><iframe src={b.src} title={b.title} loading="lazy" allowfullscreen></iframe></div>;
+  if (b.type === 'audio') return <audio controls preload="none" src={b.src}></audio>;
+  if (b.type === 'photos' && b.photos.length === 1) return <figure class="one"><Photo photo={b.photos[0]} />{b.photos[0].caption && <figcaption>{b.photos[0].caption}</figcaption>}</figure>;
+  if (b.type === 'photos') return (
+    <div class="photos">{b.photos.map((p) => <Photo photo={p} size={640} style={`flex:${(p.width / p.height).toFixed(3)} 1 ${Math.round((p.width / p.height) * 230)}px`} />)}</div>
+  );
+})}

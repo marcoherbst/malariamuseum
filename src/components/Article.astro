@@ -1,0 +1,33 @@
+---
+// A post or page: beside its main photo, under a wide one, or as a set of pictures.
+import Photo from './Photo.astro';
+import Blocks from './Blocks.astro';
+const { title, view, note } = Astro.props;
+const { lead, blocks, set, intro, after } = view;
+const wordy = blocks.filter((b) => b.type === 'text').reduce((n, b) => n + b.html.length, 0) > 1500;
+const wide = lead && lead.width >= 900 && lead.width > lead.height && !wordy;
+const grid = blocks.some((b) => b.photos?.length > 5);
+---
+{set ? (
+  <article>
+    <div class="head"><h1>{title}</h1>{note && <p class="note">{note}</p>}<div class="text"><Blocks blocks={intro} /></div></div>
+    <div class="wrap"><div class="set">{set.map((s) => (
+      <figure>{s.photos.map((p) => <Photo photo={p} size={960} />)}<figcaption><Blocks blocks={s.words} /></figcaption></figure>
+    ))}</div>{after.length > 0 && <div class="text"><Blocks blocks={after} /></div>}</div>
+  </article>
+) : wide ? (
+  <article>
+    <Photo photo={lead} size={1800} eager class="lead" />
+    <div class="split under"><div><h1>{title}</h1>{note && <p class="note">{note}</p>}</div><div class="text">{lead.caption && <p class="note">{lead.caption}</p>}<Blocks blocks={blocks} /></div></div>
+  </article>
+) : lead ? (
+  <article class="split">
+    <figure class="side"><Photo photo={lead} eager />{lead.caption && <figcaption>{lead.caption}</figcaption>}</figure>
+    <div class="text"><h1>{title}</h1>{note && <p class="note">{note}</p>}<Blocks blocks={blocks} /></div>
+  </article>
+) : (
+  <article class:list={['wrap', 'single', { gallery: grid }]}>
+    <h1>{title}</h1>{note && <p class="note">{note}</p>}
+    <div class="text"><Blocks blocks={blocks} /></div>
+  </article>
+)}
