@@ -7,18 +7,16 @@ import { pages } from '../lib/content.js';
 export const getStaticPaths = () => pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
 const { page } = Astro.props;
 const url = `/${page.slug}/`;
-// On the About page the first paragraph is the headline, and the people follow the photos.
+// On the About page the first paragraph is the headline.
 const about = page.slug === 'about' && page.view;
-const cut = about && about.blocks.findIndex((b) => /People of the Museum/.test(b.html ?? ''));
 const pics = [['101', 'Visitor looking at framed exhibits'], ['52', 'Wall of framed posters'], ['46', 'Fan of orange paper advertising cards']];
 ---
 <Base title={page.title} description={page.description} url={url} index>
   {about ? (
     <article>
-      <div class="head about"><h1><Fragment set:html={about.blocks[0].html.replace(/<\/?p>/g, '')} /></h1><div class="text"><Blocks blocks={about.blocks.slice(1, cut)} /></div></div>
+      <div class="head about"><h1><Fragment set:html={about.blocks[0].html.replace(/<\/?p>/g, '')} /></h1><div class="text"><Blocks blocks={about.blocks.slice(1)} /></div></div>
       <div class="wrap strip">{pics.map(([n, alt]) => <img src={sized(`/wp-content/uploads/2014/05/${n}.jpg`, 640)} width="1600" height="1067" alt={alt} loading="lazy" />)}</div>
       <section class="split"><h2>The pop-up museum, Dublin 2014</h2><div class="text"><p>Dublin’s own pop-up Malaria Museum opened at the top of Grafton Street on 25 April 2014, World Malaria Day, with historical artefacts and interactive art works.</p><p><a href="/exhibits-themes/">See the photos</a></p></div></section>
-      <section class="wrap person"><img src={sized(about.lead.src, 640)} width="200" height="200" alt={about.lead.alt} loading="lazy" /><div class="text"><Blocks blocks={about.blocks.slice(cut + 1)} /></div></section>
     </article>
   ) : <Article title={page.title} view={page.view} />}
 </Base>
