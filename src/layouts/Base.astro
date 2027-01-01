@@ -1,10 +1,14 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import '@fontsource-variable/hanken-grotesk';
 import { NAME, TAGLINE, SITE, IS_TEST } from '../lib/site.js';
 import { pages } from '../lib/content.js';
 const { title, description, url, type = 'website', image, index = false, current, noindex = false } = Astro.props;
 const main = [['/collection/', 'Collection'], ['/stories/', 'Stories'], ['/about/', 'About'], ['/search/', 'Search']];
 const more = pages.filter((p) => p.slug !== 'about').map((p) => [`/${p.slug}/`, p.nav ?? p.title]);
+// Changes with the stylesheet, so browsers don't keep using an old copy.
+const css = '/theme/site.css?v=' + createHash('md5').update(readFileSync('public/theme/site.css')).digest('hex').slice(0, 8);
 const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
 ---
 <!doctype html>
@@ -18,7 +22,7 @@ const fullTitle = title ? `${title} – ${NAME}` : `${NAME} – ${TAGLINE}`;
   {url && <link rel="canonical" href={SITE + url} />}
   <link rel="alternate" type="application/rss+xml" title={`${NAME} » Feed`} href="/feed/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/theme/site.css" />
+  <link rel="stylesheet" href={css} />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title ?? NAME} />
   {url && <meta property="og:url" content={SITE + url} />}
